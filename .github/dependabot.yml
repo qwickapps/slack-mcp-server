@@ -1,26 +1,28 @@
 version: 2
-
 updates:
-  - package-ecosystem: "gomod"
-    directory: "/"
-    schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 3
-    groups:
-      go-dependencies:
-        patterns:
-          - "*"
-    commit-message:
-      prefix: "deps(go)"
-
-  - package-ecosystem: "github-actions"
-    directory: "/"
-    schedule:
-      interval: "weekly"
-    open-pull-requests-limit: 2
-    groups:
-      github-actions:
-        patterns:
-          - "*"
-    commit-message:
-      prefix: "deps(gha)"
+- package-ecosystem: gomod
+  directory: /
+  schedule:
+    interval: weekly
+  open-pull-requests-limit: 3
+  groups:
+    go-dependencies:
+      patterns:
+      - '*'
+    gomod-security:
+      applies-to: security-updates
+      patterns:
+      - '*'
+  commit-message:
+    prefix: deps(go)
+- package-ecosystem: github-actions
+  directory: /
+  schedule:
+    interval: weekly
+  open-pull-requests-limit: 2
+  groups:
+    github-actions:
+      patterns:
+      - '*'
+  commit-message:
+    prefix: deps(gha)
